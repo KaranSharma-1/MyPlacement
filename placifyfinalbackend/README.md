@@ -1,11 +1,11 @@
 # Placify - project folder
 
 ```
-placify/
-  database/   schema.sql, seed.sql, procedures.sql, app_user.sql, usecases.sql, run_all.sql   (REBUILT - DBMS + final eval)
-  docs/       ER diagram, design notes, real use-case output
-  frontend/   your React app (unchanged from frontend_Final.zip, node_modules removed)
-  1-setup-database.bat / .sh    3-run-frontend.bat
+placifyfinalbackend/
+  database/   schema.sql, seed.sql, procedures.sql, app_user.sql, usecases.sql, run_all.sql
+  backend/    Node.js + Express API (src/, scripts/setup-db.js, .env.example)
+  frontend/   React + Vite app (src/, public/, .env.example)
+  DEPLOY.md   deployment guide
 ```
 
 ## Set up the database
