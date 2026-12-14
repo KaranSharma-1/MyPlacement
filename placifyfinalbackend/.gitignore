@@ -11,3 +11,6 @@ backend/.env
 .vscode/
 .DS_Store
 Thumbs.db
+
+# frontend env (keep .env.example only)
+frontend/.env
