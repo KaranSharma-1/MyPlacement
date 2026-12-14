@@ -1,0 +1,13 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# secrets: the backend .env holds the database password and the token secret
+backend/.env
+.env.local
+.env.*.local
+
+# editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
