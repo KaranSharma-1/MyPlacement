@@ -242,7 +242,7 @@
   border-top: 1px solid var(--border);
 }
 
-.browse-jobs .job-actions button {
+.browse-jobs .job-actions .btn {
   flex: 1;
   white-space: nowrap;
   padding: 0.6rem 0.5rem;
