@@ -68,3 +68,10 @@ The backend address is in `frontend\.env` (`VITE_API_URL`).
 Demo logins (password for all: Placify@123)
 - Students: aisha@example.com, rohan@example.com, priya@example.com, devansh@example.com
 - Recruiters: recruiter.techcorp@example.com, recruiter.designhub@example.com, recruiter.cloudscale@example.com, recruiter.datametrics@example.com
+
+## Environment files
+Copy the example files before running anything:
+- `backend/.env.example` to `backend/.env` (set `DB_PASSWORD` and a long random `JWT_SECRET`)
+- `frontend/.env.example` to `frontend/.env` (`VITE_API_URL`, default `http://localhost:8080/api`)
+
+Both `.env` files are git-ignored, so never commit real passwords or secrets.
