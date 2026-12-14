@@ -11,7 +11,6 @@ import { required, minLength, isEmail, validateForm } from '../../utils/validato
 import './Login.css';
 import Icon from '../../components/Icon';
 
-// One rule per field: returns an error message, or '' when the value is fine.
 const RULES = {
   email: v => required(v, 'Email') || isEmail(v),
   password: v => required(v, 'Password') || minLength(v, 6, 'Password'),
@@ -43,7 +42,7 @@ function Login() {
   const emailInputRef = useRef(null);
 
   useEffect(() => {
-    emailInputRef.current.focus();
+    emailInputRef.current?.focus();
   }, []);
 
   const handleChange = (e) => {
@@ -78,10 +77,8 @@ function Login() {
         return;
       }
       login(user, token);
-      await loadProfilesAfterLogin(user, updateProfile, updateCompany);   // this person's real profile from the database
+      await loadProfilesAfterLogin(user, updateProfile, updateCompany);
 
-      // Go back to the page they wanted — but only if it belongs to the role they just logged in as
-      // (a student must not be sent to a /recruiter/... page). Otherwise use their own dashboard.
       if (from && from.pathname.startsWith(`/${user.role}/`)) {
         navigate(from.pathname + from.search, { replace: true });
       } else {
@@ -95,7 +92,7 @@ function Login() {
   };
 
   const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
+    setShowPassword(prev => !prev);
   };
 
   return (
