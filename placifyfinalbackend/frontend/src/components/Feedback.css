@@ -1,0 +1,65 @@
+/* Shared styles for Loader, ErrorMessage and inline success messages. Colors come from index.css tokens. */
+.loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loader-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: loader-spin 0.7s linear infinite;
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+.retry-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  background-color: var(--danger);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+
+.success-message {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--success);
+  border-radius: var(--radius);
+  background-color: var(--success-soft);
+  color: var(--success);
+}
+
+/* Field-level validation errors (used by FormInput) */
+.input-wrapper input.error,
+.input-wrapper select.error,
+.input-wrapper textarea.error,
+.textarea-input.error {
+  border-color: var(--danger);
+}
+
+.error-text {
+  display: block;
+  min-height: 1rem;   /* reserved space, see FormInput.jsx */
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--danger);
+}
