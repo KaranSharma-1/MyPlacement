@@ -236,9 +236,9 @@
 
 /* ========== TEXT AREA ========== */
 
-.textarea-input {
+.profile-dashboard .textarea-input {
   width: 100%;
-  padding: 12px 14px 12px 40px;
+  padding: 12px 14px;
   border: 2px solid var(--border);
   border-radius: 12px;
   background-color: var(--bg);
@@ -251,7 +251,7 @@
   min-height: 100px;
 }
 
-.textarea-input:focus {
+.profile-dashboard .textarea-input:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);

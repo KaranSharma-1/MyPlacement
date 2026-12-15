@@ -28,10 +28,18 @@ function JobsGate() {
   }, [status, needsApplications, applicationsStatus, user, dispatch]);
 
   if (status === 'failed') {
-    return <ErrorMessage message={error} onRetry={() => dispatch(fetchJobsData())} />;
+    return (
+      <div style={{ padding: '24px' }}>
+        <ErrorMessage message={error} onRetry={() => dispatch(fetchJobsData())} />
+      </div>
+    );
   }
   if (needsApplications && applicationsStatus === 'failed') {
-    return <ErrorMessage message={applicationsError} onRetry={() => dispatch(fetchApplications(user))} />;
+    return (
+      <div style={{ padding: '24px' }}>
+        <ErrorMessage message={applicationsError} onRetry={() => dispatch(fetchApplications(user))} />
+      </div>
+    );
   }
 
   // 'idle' is the instant before the effect above starts the request.
