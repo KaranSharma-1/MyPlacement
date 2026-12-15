@@ -23,3 +23,8 @@
   color: var(--text-muted);
   margin: 0 0 12px;
 }
+
+.not-found h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
