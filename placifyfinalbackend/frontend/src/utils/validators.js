@@ -1,6 +1,3 @@
-// Shared validation rules. Every checker takes a value and returns an error
-// message (string) or '' when the value is fine, so they can be chained with ||
-// e.g.  required(v, 'Email') || isEmail(v)   -> the first error found wins.
 
 export const required = (value, label) =>
   String(value ?? '').trim() ? '' : `${label} is required`;
