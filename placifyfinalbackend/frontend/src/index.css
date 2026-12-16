@@ -83,7 +83,7 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   padding: 12px 20px;
   border-radius: var(--radius);
   font-weight: 600;
