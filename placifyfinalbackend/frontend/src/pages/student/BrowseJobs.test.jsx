@@ -1,4 +1,4 @@
-// Tests Browse Jobs: only open jobs are listed, search/filter work, Apply sends the application.
+// Tests Browse Jobs: only open jobs are listed, search/filter work,  Apply sends the application.
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';

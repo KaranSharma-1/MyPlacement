@@ -18,8 +18,8 @@ export default function BrowseJobs() {
   const { user } = useContext(AuthContext);
   const { profile } = useContext(StudentProfileContext);
 
-  // Search and filter live in the URL (?q=react&type=Internship) instead of useState,
-  // so a filtered list can be refreshed, bookmarked, or reached with the Back button.
+  // Search and filter live in the URL (?q=react&type=Internship) instead of  useState,
+  // so a filtered list can be refreshed, bookmarked, or reached with the Back button  .
   const [searchParams, setSearchParams] = useSearchParams();
   const search = searchParams.get('q') || '';
   const filter = searchParams.get('type') || 'All';

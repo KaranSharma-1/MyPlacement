@@ -6,9 +6,9 @@ import {
   Factory, Globe, TriangleAlert, Download, Check, X, Menu, Telescope
 } from 'lucide-react';
 
-// All icons in the app go through this one component (inline SVG, no emojis).
-// Size follows the surrounding font-size (1em) and colour follows `currentColor`,
-// so existing CSS that sized the old emoji keeps working.
+// All icons in the app go through this one component (inline SVG, no emojis)
+// Size follows the surrounding font-size (1em) and colour follows `currentColor`
+// so existing CSS that sized the old emoji keeps working
 const ICONS = {
   sun: Sun, moon: Moon, wave: Hand, dashboard: ChartColumn, user: User, briefcase: Briefcase,
   note: FilePenLine, building: Building2, plus: Plus, clipboard: ClipboardList, logout: LogOut,

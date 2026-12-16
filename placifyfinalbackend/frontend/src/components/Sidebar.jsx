@@ -11,7 +11,7 @@ function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);   // desktop: shrink to icons only
   const [isMenuOpen, setIsMenuOpen] = useState(false);       // phone: show/hide the dropdown menu
 
-  // If no user is found, don't render the sidebar (failsafe)
+  // If no user is found, don't render the sidebar (failsafe) .
   if (!user) return null;
 
   return (

@@ -16,7 +16,7 @@ import Login from './Login';
 import { renderWithProviders } from '../../test/renderWithProviders';
 import { studentUser } from '../../test/fixtures';
 
-// Login needs `login` from AuthContext, so we pass our own fake and check it was called.
+// Login needs `login` from AuthContext , so we pass our own fake and check it was called.
 function setup() {
   const login = vi.fn();
   renderWithProviders(

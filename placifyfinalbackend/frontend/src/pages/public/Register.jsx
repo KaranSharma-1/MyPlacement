@@ -11,7 +11,7 @@ import Navbar from '../../components/Navbar';
 import './Register.css';
 import Icon from '../../components/Icon';
 
-// One rule per field. The second argument is the whole form, for rules that depend on other fields.
+// One rule per field. The second argument is the whole form , for rules that depend on other fields.
 const RULES = {
   name: v => required(v, 'Full name'),
   companyName: (v, data) => (data.role === 'recruiter' ? required(v, 'Company name') : ''),

@@ -7,7 +7,7 @@ function ProtectedRoute({ children, allowedRoles }) {
   const location = useLocation();
 
   // If not logged in, send them to login and remember the page they wanted,
-  // so Login can bring them back here after they sign in.
+  // so Login can bring them back here after they sign in .
   if (!user) {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }

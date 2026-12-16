@@ -15,7 +15,7 @@ function Home() {
   const dashboardPath = user?.role === 'recruiter' ? '/recruiter/dashboard' : '/student/dashboard';
 
   // Real numbers from the database (public endpoint, so they work before anyone logs in).
-  // If the backend is down the numbers simply show 0 instead of breaking the home page.
+  // If the backend is down the numbers simply show 0 instead of br eaking the home page.
   const [numbers, setNumbers] = useState({ openJobs: 0, companiesHiring: 0, applications: 0, shortlisted: 0 });
   useEffect(() => {
     fetchStats().then(setNumbers).catch(() => {});
