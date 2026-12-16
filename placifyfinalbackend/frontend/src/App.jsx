@@ -15,10 +15,6 @@ import ProtectedRoute from './components/ProtectedRoute';
 import JobsGate from './components/JobsGate';
 import Loader from './components/Loader';
 
-// Pages are loaded with lazy(): the browser downloads a page's code only when the user first
-// opens it, instead of downloading the whole app up front. This makes the first load faster.
-// (Suspense below shows a loader for the instant while a page's code is being fetched.)
-// Public pages
 const Home = lazy(() => import('./pages/public/Home'));
 const Login = lazy(() => import('./pages/public/Login'));
 const Register = lazy(() => import('./pages/public/Register'));
