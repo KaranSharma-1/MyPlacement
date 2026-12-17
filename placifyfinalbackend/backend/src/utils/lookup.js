@@ -8,7 +8,9 @@ async function getStudent(userId) {
 
 async function getRecruiter(userId) {
   const [rows] = await pool.query(
-    'SELECT recruiter_id, company_id FROM recruiters WHERE user_id = ?', [userId]);
+    'SELECT recruiter_id, company_id FROM recruiters WHERE user_id = ?',
+    [userId]
+  );
   return rows[0];
 }
 

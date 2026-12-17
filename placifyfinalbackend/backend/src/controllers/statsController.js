@@ -6,9 +6,11 @@ async function getStats(req, res, next) {
   try {
     const [[open]] = await pool.query(
       `SELECT COUNT(*) AS jobs, COUNT(DISTINCT company_id) AS companies
-         FROM jobs WHERE status = 'Active' AND deadline >= CURDATE()`);
+         FROM jobs WHERE status = 'Active' AND deadline >= CURDATE()`
+    );
     const [[apps]] = await pool.query(
-      `SELECT COUNT(*) AS total, COALESCE(SUM(status = 'Shortlisted'), 0) AS shortlisted FROM applications`);
+      `SELECT COUNT(*) AS total, COALESCE(SUM(status = 'Shortlisted'), 0) AS shortlisted FROM applications`
+    );
     res.json({
       openJobs: open.jobs,
       companiesHiring: open.companies,

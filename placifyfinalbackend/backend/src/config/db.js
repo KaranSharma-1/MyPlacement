@@ -5,9 +5,10 @@ const mysql = require('mysql2/promise');
 
 // Cloud databases only accept encrypted connections. DB_SSL=true turns encryption on
 // (the server's certificate is checked unless DB_SSL_VERIFY=false).
-const ssl = process.env.DB_SSL === 'true'
-  ? { rejectUnauthorized: process.env.DB_SSL_VERIFY !== 'false' }
-  : undefined;
+const ssl =
+  process.env.DB_SSL === 'true'
+    ? { rejectUnauthorized: process.env.DB_SSL_VERIFY !== 'false' }
+    : undefined;
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
@@ -17,7 +18,7 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME || 'placify',
   charset: 'utf8mb4',
   ssl,
-  dateStrings: true,          // return DATE columns as plain 'YYYY-MM-DD' text (no timezone surprises)
+  dateStrings: true, // return DATE columns as plain 'YYYY-MM-DD' text (no timezone surprises)
   connectionLimit: 10
 });
 

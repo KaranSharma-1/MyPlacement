@@ -17,33 +17,50 @@ function makeToken(user) {
 async function buildUserResponse(user) {
   if (user.role === 'student') {
     const [rows] = await pool.query(
-      'SELECT student_id, full_name FROM students WHERE user_id = ?', [user.user_id]);
+      'SELECT student_id, full_name FROM students WHERE user_id = ?',
+      [user.user_id]
+    );
     return {
-      id: user.user_id, email: user.email, role: 'student',
-      name: rows[0].full_name, studentId: rows[0].student_id
+      id: user.user_id,
+      email: user.email,
+      role: 'student',
+      name: rows[0].full_name,
+      studentId: rows[0].student_id
     };
   }
   const [rows] = await pool.query(
     `SELECT r.recruiter_id, r.full_name, c.company_id, c.company_name
        FROM recruiters r JOIN companies c ON c.company_id = r.company_id
-      WHERE r.user_id = ?`, [user.user_id]);
+      WHERE r.user_id = ?`,
+    [user.user_id]
+  );
   return {
-    id: user.user_id, email: user.email, role: 'recruiter',
-    name: rows[0].full_name, recruiterId: rows[0].recruiter_id,
-    companyId: rows[0].company_id, companyName: rows[0].company_name
+    id: user.user_id,
+    email: user.email,
+    role: 'recruiter',
+    name: rows[0].full_name,
+    recruiterId: rows[0].recruiter_id,
+    companyId: rows[0].company_id,
+    companyName: rows[0].company_name
   };
 }
 
 // POST /api/auth/register   body: { name, email, password, role, companyName? }
 async function register(req, res, next) {
   const { name, password, role, companyName } = req.body;
-  const email = String(req.body.email || '').trim().toLowerCase();
+  const email = String(req.body.email || '')
+    .trim()
+    .toLowerCase();
 
   // --- validate (same rules as the React form, because the server must never trust the browser) ---
-  if (!name || !String(name).trim()) return res.status(400).json({ message: 'Full name is required' });
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ message: 'Please enter a valid email' });
-  if (!password || String(password).length < 6) return res.status(400).json({ message: 'Password must be at least 6 characters' });
-  if (!['student', 'recruiter'].includes(role)) return res.status(400).json({ message: 'Please select an account type' });
+  if (!name || !String(name).trim())
+    return res.status(400).json({ message: 'Full name is required' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return res.status(400).json({ message: 'Please enter a valid email' });
+  if (!password || String(password).length < 6)
+    return res.status(400).json({ message: 'Password must be at least 6 characters' });
+  if (!['student', 'recruiter'].includes(role))
+    return res.status(400).json({ message: 'Please select an account type' });
   if (role === 'recruiter' && !(companyName && String(companyName).trim())) {
     return res.status(400).json({ message: 'Company name is required' });
   }
@@ -62,15 +79,22 @@ async function register(req, res, next) {
     // Never store the real password - only the bcrypt hash (10 = how many times it is scrambled)
     const hash = await bcrypt.hash(String(password), 10);
     const [userResult] = await conn.query(
-      'INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)', [email, hash, role]);
+      'INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)',
+      [email, hash, role]
+    );
     const userId = userResult.insertId;
 
     if (role === 'student') {
-      await conn.query('INSERT INTO students (user_id, full_name) VALUES (?, ?)', [userId, String(name).trim()]);
+      await conn.query('INSERT INTO students (user_id, full_name) VALUES (?, ?)', [
+        userId,
+        String(name).trim()
+      ]);
     } else {
       // Reuse the company if it already exists (two recruiters can work for the same company)
       const company = String(companyName).trim();
-      const [found] = await conn.query('SELECT company_id FROM companies WHERE company_name = ?', [company]);
+      const [found] = await conn.query('SELECT company_id FROM companies WHERE company_name = ?', [
+        company
+      ]);
       let companyId;
       if (found.length > 0) {
         companyId = found[0].company_id;
@@ -80,7 +104,8 @@ async function register(req, res, next) {
       }
       await conn.query(
         'INSERT INTO recruiters (user_id, company_id, full_name, hr_email) VALUES (?, ?, ?, ?)',
-        [userId, companyId, String(name).trim(), email]);
+        [userId, companyId, String(name).trim(), email]
+      );
     }
 
     await conn.commit();
@@ -91,22 +116,25 @@ async function register(req, res, next) {
     await conn.rollback();
     next(err);
   } finally {
-    conn.release();   // always give the connection back to the pool
+    conn.release(); // always give the connection back to the pool
   }
 }
 
 // POST /api/auth/login   body: { email, password }
 async function login(req, res, next) {
   try {
-    const email = String(req.body.email || '').trim().toLowerCase();
+    const email = String(req.body.email || '')
+      .trim()
+      .toLowerCase();
     const password = String(req.body.password || '');
-    if (!email || !password) return res.status(400).json({ message: 'Email and password are required' });
+    if (!email || !password)
+      return res.status(400).json({ message: 'Email and password are required' });
 
     const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
     const user = rows[0];
 
     // Same message for "no such email" and "wrong password", so attackers can't tell which emails exist
-    const ok = user && await bcrypt.compare(password, user.password_hash);
+    const ok = user && (await bcrypt.compare(password, user.password_hash));
     if (!ok) return res.status(401).json({ message: 'Invalid email or password' });
 
     res.json({ token: makeToken(user), user: await buildUserResponse(user) });

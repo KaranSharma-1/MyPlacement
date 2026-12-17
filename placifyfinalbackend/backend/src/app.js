@@ -19,14 +19,16 @@ const app = express();
 // visitor would look like the same IP address to the rate limiter below.
 app.set('trust proxy', 1);
 
-app.use(helmet());   // adds safe security headers to every reply (hides "X-Powered-By: Express", etc.)
+app.use(helmet()); // adds safe security headers to every reply (hides "X-Powered-By: Express", etc.)
 
 // FRONTEND_URL can hold several addresses separated by commas, e.g.
 //   http://localhost:5173,https://placify.vercel.app
 // Only these websites are allowed to call the API from a browser.
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173').split(',').map(url => url.trim());
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
+  .split(',')
+  .map((url) => url.trim());
 app.use(cors({ origin: allowedOrigins }));
-app.use(express.json());                                                          // read JSON request bodies
+app.use(express.json()); // read JSON request bodies
 
 // Brute-force protection: one IP address may try login/register only so many times per 15 minutes.
 const authLimiter = rateLimit({
@@ -50,7 +52,7 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-app.get('/api/stats', getStats);   // public numbers for the home page
+app.get('/api/stats', getStats); // public numbers for the home page
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 app.use('/api/auth', authRoutes);

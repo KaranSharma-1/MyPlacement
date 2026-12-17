@@ -14,7 +14,7 @@ function verifyToken(req, res, next) {
 
   try {
     // jwt.verify throws if the token is fake or expired
-    req.user = jwt.verify(token, process.env.JWT_SECRET);   // { userId, role, email }
+    req.user = jwt.verify(token, process.env.JWT_SECRET); // { userId, role, email }
     next();
   } catch (err) {
     return res.status(401).json({ message: 'Session expired, please log in again' });
