@@ -13,7 +13,9 @@ import ErrorMessage from './ErrorMessage';
 function JobsGate() {
   const dispatch = useDispatch();
   const { user } = useContext(AuthContext);
-  const { status, error, applicationsFor, applicationsStatus, applicationsError } = useSelector((state) => state.jobs);
+  const { status, error, applicationsFor, applicationsStatus, applicationsError } = useSelector(
+    (state) => state.jobs
+  );
 
   // Applications belong to one person. If the saved ones are for someone else (or nobody),
   // they must be loaded again for the user who is logged in now.
@@ -37,7 +39,10 @@ function JobsGate() {
   if (needsApplications && applicationsStatus === 'failed') {
     return (
       <div style={{ padding: '24px' }}>
-        <ErrorMessage message={applicationsError} onRetry={() => dispatch(fetchApplications(user))} />
+        <ErrorMessage
+          message={applicationsError}
+          onRetry={() => dispatch(fetchApplications(user))}
+        />
       </div>
     );
   }

@@ -25,7 +25,14 @@ function renderProtected(user, allowedRoles) {
     <AuthContext.Provider value={{ user }}>
       <MemoryRouter initialEntries={['/secret']}>
         <Routes>
-          <Route path="/secret" element={<ProtectedRoute allowedRoles={allowedRoles}><p>Secret page</p></ProtectedRoute>} />
+          <Route
+            path="/secret"
+            element={
+              <ProtectedRoute allowedRoles={allowedRoles}>
+                <p>Secret page</p>
+              </ProtectedRoute>
+            }
+          />
           <Route path="/login" element={<p>Login page</p>} />
           <Route path="/student/dashboard" element={<p>Student dashboard</p>} />
           <Route path="/recruiter/dashboard" element={<p>Recruiter dashboard</p>} />
@@ -53,14 +60,15 @@ describe('ProtectedRoute', () => {
 });
 
 describe('JobsGate', () => {
-  const gate = (options) => renderWithProviders(
-    <Routes>
-      <Route element={<JobsGate />}>
-        <Route path="/" element={<p>The real page</p>} />
-      </Route>
-    </Routes>,
-    options
-  );
+  const gate = (options) =>
+    renderWithProviders(
+      <Routes>
+        <Route element={<JobsGate />}>
+          <Route path="/" element={<p>The real page</p>} />
+        </Route>
+      </Routes>,
+      options
+    );
 
   it('shows a loader while the jobs are loading', () => {
     gate({ jobsState: { status: 'loading' } });
@@ -81,17 +89,26 @@ describe('JobsGate', () => {
 });
 
 describe('JobCard', () => {
-  const props = { job: jobs[0], applied: false, applying: false, studentSkills: ['React'], onApply: vi.fn() };
-  const renderCard = (overrides = {}) => render(
-    <MemoryRouter><JobCard {...props} {...overrides} /></MemoryRouter>
-  );
+  const props = {
+    job: jobs[0],
+    applied: false,
+    applying: false,
+    studentSkills: ['React'],
+    onApply: vi.fn()
+  };
+  const renderCard = (overrides = {}) =>
+    render(
+      <MemoryRouter>
+        <JobCard {...props} {...overrides} />
+      </MemoryRouter>
+    );
 
   it('shows the job details and the skill match', () => {
     renderCard();
     expect(screen.getByRole('heading', { name: 'Frontend Developer' })).toBeInTheDocument();
     expect(screen.getByText('TechCorp')).toBeInTheDocument();
     expect(screen.getByText(/₹1,20,000\/mo/)).toBeInTheDocument();
-    expect(screen.getByText(/50% skill match/)).toBeInTheDocument();   // knows React, job wants React + CSS
+    expect(screen.getByText(/50% skill match/)).toBeInTheDocument(); // knows React, job wants React + CSS
   });
 
   it('calls onApply with the job when Apply is clicked', async () => {
@@ -109,7 +126,7 @@ describe('JobCard', () => {
   // The "re-rendering" proof: count how many times the card renders.
   describe('re-rendering', () => {
     beforeEach(() => matchJob.mockClear());
-    const sameSkills = ['React'];        // created once, so the reference never changes
+    const sameSkills = ['React']; // created once, so the reference never changes
     const sameOnApply = vi.fn();
 
     it('does NOT re-render when the parent re-renders with the same props (React.memo)', async () => {
@@ -118,23 +135,39 @@ describe('JobCard', () => {
         return (
           <>
             <button onClick={() => setClicks(clicks + 1)}>parent clicked {clicks}</button>
-            <JobCard job={jobs[0]} applied={false} applying={false} studentSkills={sameSkills} onApply={sameOnApply} />
+            <JobCard
+              job={jobs[0]}
+              applied={false}
+              applying={false}
+              studentSkills={sameSkills}
+              onApply={sameOnApply}
+            />
           </>
         );
       }
 
-      render(<MemoryRouter><Parent /></MemoryRouter>);
-      expect(matchJob).toHaveBeenCalledTimes(1);                     // first render
+      render(
+        <MemoryRouter>
+          <Parent />
+        </MemoryRouter>
+      );
+      expect(matchJob).toHaveBeenCalledTimes(1); // first render
 
       await userEvent.click(screen.getByRole('button', { name: /parent clicked/ }));
-      expect(screen.getByRole('button', { name: 'parent clicked 1' })).toBeInTheDocument();   // the parent DID re-render
-      expect(matchJob).toHaveBeenCalledTimes(1);                     // ...but the card did not
+      expect(screen.getByRole('button', { name: 'parent clicked 1' })).toBeInTheDocument(); // the parent DID re-render
+      expect(matchJob).toHaveBeenCalledTimes(1); // ...but the card did not
     });
 
     it('DOES re-render when one of its props changes', () => {
       const card = (applying) => (
         <MemoryRouter>
-          <JobCard job={jobs[0]} applied={false} applying={applying} studentSkills={sameSkills} onApply={sameOnApply} />
+          <JobCard
+            job={jobs[0]}
+            applied={false}
+            applying={applying}
+            studentSkills={sameSkills}
+            onApply={sameOnApply}
+          />
         </MemoryRouter>
       );
       const { rerender } = render(card(false));

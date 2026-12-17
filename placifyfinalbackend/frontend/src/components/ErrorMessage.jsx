@@ -5,9 +5,13 @@ import Icon from './Icon';
 export default function ErrorMessage({ message, onRetry }) {
   return (
     <div className="error-message" role="alert">
-      <span><Icon name="warning" /> {message}</span>
+      <span>
+        <Icon name="warning" /> {message}
+      </span>
       {onRetry && (
-        <button type="button" className="retry-btn" onClick={onRetry}>Retry</button>
+        <button type="button" className="retry-btn" onClick={onRetry}>
+          Retry
+        </button>
       )}
     </div>
   );

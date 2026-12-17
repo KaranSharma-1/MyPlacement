@@ -5,7 +5,15 @@ import Icon from './Icon';
 // `as` picks the control. Any other prop (type, value, onChange, onBlur,
 // min, step, rows...) is passed straight to the control through ...rest.
 export default function FormInput({
-  label, name, icon, as = 'input', options = [], placeholder, error, groupStyle, ...rest
+  label,
+  name,
+  icon,
+  as = 'input',
+  options = [],
+  placeholder,
+  error,
+  groupStyle,
+  ...rest
 }) {
   const hasError = Boolean(error);
 
@@ -24,7 +32,11 @@ export default function FormInput({
     control = (
       <select {...fieldProps}>
         <option value="">{placeholder}</option>
-        {options.map(option => <option key={option} value={option}>{option}</option>)}
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
       </select>
     );
   } else if (as === 'textarea') {
@@ -37,12 +49,18 @@ export default function FormInput({
     <div className="form-group" style={groupStyle}>
       <label htmlFor={name}>{label}</label>
       <div className="input-wrapper">
-        {icon && <span className="input-icon"><Icon name={icon} /></span>}
+        {icon && (
+          <span className="input-icon">
+            <Icon name={icon} />
+          </span>
+        )}
         {control}
       </div>
       {/* Always rendered (empty when valid) so it reserves its space: showing an error never shifts the layout,
           which would otherwise move the Save button out from under the mouse mid-click. */}
-      <span id={`${name}-error`} className="error-text">{error}</span>
+      <span id={`${name}-error`} className="error-text">
+        {error}
+      </span>
     </div>
   );
 }
