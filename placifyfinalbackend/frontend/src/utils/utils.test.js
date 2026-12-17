@@ -1,6 +1,15 @@
 // Unit tests for the small pure helper functions: same input -> same output, no screen needed.
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { required, isEmail, isPhone, isUrl, inRange, notInPast, optional, validateForm } from './validators';
+import {
+  required,
+  isEmail,
+  isPhone,
+  isUrl,
+  inRange,
+  notInPast,
+  optional,
+  validateForm
+} from './validators';
 import { formatDate, isDeadlinePassed, isJobOpen } from './dates';
 import { formatStipend, toFrontendJob } from './jobs';
 import { matchJob, recommendJobs } from './recommend';
@@ -45,8 +54,13 @@ describe('validators', () => {
   });
 
   it('validateForm() collects only the fields that failed', () => {
-    const rules = { email: v => required(v, 'Email') || isEmail(v), name: v => required(v, 'Name') };
-    expect(validateForm(rules, { email: 'bad', name: 'Aisha' })).toEqual({ email: 'Please enter a valid email' });
+    const rules = {
+      email: (v) => required(v, 'Email') || isEmail(v),
+      name: (v) => required(v, 'Name')
+    };
+    expect(validateForm(rules, { email: 'bad', name: 'Aisha' })).toEqual({
+      email: 'Please enter a valid email'
+    });
     expect(validateForm(rules, { email: 'a@b.com', name: 'Aisha' })).toEqual({});
   });
 
@@ -66,9 +80,9 @@ describe('dates', () => {
 
   it('isDeadlinePassed() treats the deadline day itself as still open', () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date(2026, 10, 20, 15, 0));            // 20 Nov 2026, 3 pm
-    expect(isDeadlinePassed('Nov 20, 2026')).toBe(false);        // same day: still open
-    expect(isDeadlinePassed('Nov 19, 2026')).toBe(true);         // yesterday: closed
+    vi.setSystemTime(new Date(2026, 10, 20, 15, 0)); // 20 Nov 2026, 3 pm
+    expect(isDeadlinePassed('Nov 20, 2026')).toBe(false); // same day: still open
+    expect(isDeadlinePassed('Nov 19, 2026')).toBe(true); // yesterday: closed
   });
 
   it('isJobOpen() needs the job Active AND the deadline not passed', () => {
@@ -85,8 +99,20 @@ describe('job formatting (backend -> screen)', () => {
   });
 
   it('toFrontendJob() formats stipend and deadline but keeps the other fields', () => {
-    const job = toFrontendJob({ id: 1, title: 'Dev', stipend: 25000, deadline: '2026-11-20', skills: ['React'] });
-    expect(job).toMatchObject({ id: 1, title: 'Dev', stipend: '₹25,000/mo', deadline: 'Nov 20, 2026', skills: ['React'] });
+    const job = toFrontendJob({
+      id: 1,
+      title: 'Dev',
+      stipend: 25000,
+      deadline: '2026-11-20',
+      skills: ['React']
+    });
+    expect(job).toMatchObject({
+      id: 1,
+      title: 'Dev',
+      stipend: '₹25,000/mo',
+      deadline: 'Nov 20, 2026',
+      skills: ['React']
+    });
   });
 });
 
@@ -105,17 +131,20 @@ describe('skill matching', () => {
   it('recommendJobs() skips closed jobs and non-matches, best match first', () => {
     const open = 'Dec 31, 2099';
     const jobs = [
-      { id: 1, status: 'Active', deadline: open, skills: ['React', 'CSS', 'SQL', 'Go'] },   // 50%
-      { id: 2, status: 'Active', deadline: open, skills: ['React'] },                       // 100%
-      { id: 3, status: 'Closed', deadline: open, skills: ['React'] },                       // closed
-      { id: 4, status: 'Active', deadline: open, skills: ['Figma'] },                       // no match
+      { id: 1, status: 'Active', deadline: open, skills: ['React', 'CSS', 'SQL', 'Go'] }, // 50%
+      { id: 2, status: 'Active', deadline: open, skills: ['React'] }, // 100%
+      { id: 3, status: 'Closed', deadline: open, skills: ['React'] }, // closed
+      { id: 4, status: 'Active', deadline: open, skills: ['Figma'] } // no match
     ];
-    expect(recommendJobs(jobs, ['React', 'CSS']).map(r => r.job.id)).toEqual([2, 1]);
+    expect(recommendJobs(jobs, ['React', 'CSS']).map((r) => r.job.id)).toEqual([2, 1]);
   });
 });
 
 describe('recruiter helpers', () => {
-  const jobs = [{ id: 1, company: 'TechCorp' }, { id: 2, company: 'DesignHub' }];
+  const jobs = [
+    { id: 1, company: 'TechCorp' },
+    { id: 2, company: 'DesignHub' }
+  ];
 
   it('jobsOfCompany() matches the company name ignoring case and spaces', () => {
     expect(jobsOfCompany(jobs, '  techcorp ')).toEqual([jobs[0]]);
@@ -123,7 +152,10 @@ describe('recruiter helpers', () => {
   });
 
   it('applicationsForJobs() keeps only applications to the given jobs', () => {
-    const applications = [{ id: 1, jobId: 1 }, { id: 2, jobId: 2 }];
+    const applications = [
+      { id: 1, jobId: 1 },
+      { id: 2, jobId: 2 }
+    ];
     expect(applicationsForJobs(applications, [jobs[0]])).toEqual([applications[0]]);
   });
 });

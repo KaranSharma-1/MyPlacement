@@ -21,12 +21,10 @@ export function CompanyProvider({ children }) {
 
   // Merges partial updates so callers don't have to pass every field back.
   const updateCompany = (updates) => {
-    setCompany(prev => ({ ...prev, ...updates }));
+    setCompany((prev) => ({ ...prev, ...updates }));
   };
 
   return (
-    <CompanyContext.Provider value={{ company, updateCompany }}>
-      {children}
-    </CompanyContext.Provider>
+    <CompanyContext.Provider value={{ company, updateCompany }}>{children}</CompanyContext.Provider>
   );
 }

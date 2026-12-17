@@ -11,8 +11,11 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     const savedUser = loadJSON('user', null);
     // Only trust a saved user that looks complete AND has a login token; anything else counts as logged out.
-    const isValid = savedUser && savedUser.email && ['student', 'recruiter'].includes(savedUser.role)
-      && localStorage.getItem('token');
+    const isValid =
+      savedUser &&
+      savedUser.email &&
+      ['student', 'recruiter'].includes(savedUser.role) &&
+      localStorage.getItem('token');
     return isValid ? savedUser : null;
   });
 
@@ -43,11 +46,11 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (!localStorage.getItem('token')) return;
     fetchCurrentUser()
-      .then(data => {
+      .then((data) => {
         setUser(data.user);
         localStorage.setItem('user', JSON.stringify(data.user));
       })
-      .catch(error => {
+      .catch((error) => {
         if (error.status === 401) {
           setUser(null);
           localStorage.removeItem('user');

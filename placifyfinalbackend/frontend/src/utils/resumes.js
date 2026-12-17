@@ -5,7 +5,7 @@
 // Browsers can't store a File object in localStorage, so FileReader turns it into a text string first.
 import { loadJSON } from './storage';
 
-export const MAX_RESUME_BYTES = 1024 * 1024;   // 1 MB — localStorage only has about 5 MB in total
+export const MAX_RESUME_BYTES = 1024 * 1024; // 1 MB — localStorage only has about 5 MB in total
 const KEY = 'resumes';
 
 // Reads a File and resolves with its contents as a "data:application/pdf;base64,..." string.

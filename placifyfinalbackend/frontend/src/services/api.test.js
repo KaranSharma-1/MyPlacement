@@ -4,7 +4,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { loginUser, registerUser, fetchJobs, createJob, setJobStatus, applyForJob } from './api';
 
 // Builds a fake fetch response: { ok, status, json() }.
-const reply = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+const reply = (status, body) => ({
+  ok: status >= 200 && status < 300,
+  status,
+  json: async () => body
+});
 
 describe('api.js', () => {
   beforeEach(() => {
@@ -42,7 +46,7 @@ describe('api.js', () => {
     fetch.mockResolvedValue(reply(401, { message: 'Invalid email or password' }));
     await expect(loginUser('a@b.com', 'wrong')).rejects.toMatchObject({
       message: 'Invalid email or password',
-      status: 401,
+      status: 401
     });
   });
 
@@ -58,7 +62,13 @@ describe('api.js', () => {
   });
 
   it('uses a default message when the error reply has no message', async () => {
-    fetch.mockResolvedValue({ ok: false, status: 500, json: async () => { throw new Error('not json'); } });
+    fetch.mockResolvedValue({
+      ok: false,
+      status: 500,
+      json: async () => {
+        throw new Error('not json');
+      }
+    });
     await expect(fetchJobs()).rejects.toThrow('Something went wrong');
   });
 
@@ -70,7 +80,14 @@ describe('api.js', () => {
     await applyForJob(7);
     await registerUser({ name: 'A' });
 
-    const calls = fetch.mock.calls.map(([url, options]) => `${options.method} ${url.replace(/^.*\/api/, '')}`);
-    expect(calls).toEqual(['POST /jobs', 'PATCH /jobs/7/status', 'POST /applications', 'POST /auth/register']);
+    const calls = fetch.mock.calls.map(
+      ([url, options]) => `${options.method} ${url.replace(/^.*\/api/, '')}`
+    );
+    expect(calls).toEqual([
+      'POST /jobs',
+      'PATCH /jobs/7/status',
+      'POST /applications',
+      'POST /auth/register'
+    ]);
   });
 });

@@ -2,8 +2,8 @@
 // Returns true once that day is over — the deadline day itself still counts as open.
 export function isDeadlinePassed(deadline) {
   const date = new Date(deadline);
-  if (Number.isNaN(date.getTime())) return false;   // unreadable text: don't block applying
-  date.setHours(23, 59, 59, 999);                    // end of the deadline day
+  if (Number.isNaN(date.getTime())) return false; // unreadable text: don't block applying
+  date.setHours(23, 59, 59, 999); // end of the deadline day
   return date < new Date();
 }
 
@@ -14,7 +14,9 @@ export function formatDate(isoDate) {
   if (!isoDate) return '';
   const [year, month, day] = String(isoDate).slice(0, 10).split('-').map(Number);
   return new Date(year, month - 1, day).toLocaleDateString('en-US', {
-    month: 'short', day: '2-digit', year: 'numeric'
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric'
   });
 }
 

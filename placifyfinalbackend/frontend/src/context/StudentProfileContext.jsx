@@ -31,7 +31,7 @@ export function StudentProfileProvider({ children }) {
 
   // Merges partial updates so callers don't have to pass every field back.
   const updateProfile = (updates) => {
-    setProfile(prev => ({ ...prev, ...updates }));
+    setProfile((prev) => ({ ...prev, ...updates }));
   };
 
   return (

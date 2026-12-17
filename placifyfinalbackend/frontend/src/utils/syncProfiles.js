@@ -5,7 +5,7 @@ import { fetchStudentProfile, fetchCompanyProfile } from '../services/api';
 export async function loadProfilesAfterLogin(user, updateProfile, updateCompany) {
   try {
     if (user.role === 'student') {
-      const { email, ...profile } = await fetchStudentProfile();   // email is not a profile-form field
+      const { email, ...profile } = await fetchStudentProfile(); // email is not a profile-form field
       void email;
       updateProfile(profile);
     } else {

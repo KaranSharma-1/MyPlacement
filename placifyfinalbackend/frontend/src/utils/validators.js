@@ -1,4 +1,3 @@
-
 export const required = (value, label) =>
   String(value ?? '').trim() ? '' : `${label} is required`;
 
@@ -20,8 +19,10 @@ export const isPhone = (value) => {
 
 export const isUrl = (value) => {
   try {
-    const url = new URL(value);   // throws if the text is not a proper URL
-    return url.protocol === 'http:' || url.protocol === 'https:' ? '' : 'URL must start with http:// or https://';
+    const url = new URL(value); // throws if the text is not a proper URL
+    return url.protocol === 'http:' || url.protocol === 'https:'
+      ? ''
+      : 'URL must start with http:// or https://';
   } catch {
     return 'Please enter a valid URL (e.g. https://example.com)';
   }
@@ -33,11 +34,14 @@ export const isEnrollmentNo = (value) =>
 export const inRange = (value, min, max, label) => {
   const number = Number(value);
   return !Number.isNaN(number) && number >= min && number <= max
-    ? '' : `${label} must be between ${min} and ${max}`;
+    ? ''
+    : `${label} must be between ${min} and ${max}`;
 };
 
 export const isPositiveInteger = (value, label) =>
-  Number.isInteger(Number(value)) && Number(value) >= 1 ? '' : `${label} must be a whole number of 1 or more`;
+  Number.isInteger(Number(value)) && Number(value) >= 1
+    ? ''
+    : `${label} must be a whole number of 1 or more`;
 
 // For <input type="date"> values like "2026-10-30". Today is allowed, the past is not.
 export const notInPast = (isoDate, label) => {
@@ -48,8 +52,7 @@ export const notInPast = (isoDate, label) => {
 };
 
 // Makes a field optional: empty is fine, but if something is typed it must pass `check`.
-export const optional = (value, check) =>
-  String(value ?? '').trim() ? check(value) : '';
+export const optional = (value, check) => (String(value ?? '').trim() ? check(value) : '');
 
 // Runs every rule against the form data and collects the errors.
 // rules = { fieldName: (value, allData) => errorMessage or '' }

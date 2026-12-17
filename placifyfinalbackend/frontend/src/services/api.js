@@ -13,7 +13,9 @@ async function request(path, { method = 'GET', body } = {}) {
   // without VITE_API_URL, so say so clearly instead of showing a mysterious network error.
   const siteIsLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
   if (!siteIsLocal && API_URL.includes('localhost')) {
-    throw new Error('This site was built without the backend address. Set VITE_API_URL and build again.');
+    throw new Error(
+      'This site was built without the backend address. Set VITE_API_URL and build again.'
+    );
   }
 
   const token = localStorage.getItem('token');
@@ -35,27 +37,31 @@ async function request(path, { method = 'GET', body } = {}) {
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(data.message || 'Something went wrong. Please try again.');
-    error.status = response.status;   // e.g. 401 = not logged in / token expired
+    error.status = response.status; // e.g. 401 = not logged in / token expired
     throw error;
   }
   return data;
 }
 
 // ---------- Auth (real) ----------
-export const loginUser = (email, password) => request('/auth/login', { method: 'POST', body: { email, password } });
-export const registerUser = (details) => request('/auth/register', { method: 'POST', body: details });
+export const loginUser = (email, password) =>
+  request('/auth/login', { method: 'POST', body: { email, password } });
+export const registerUser = (details) =>
+  request('/auth/register', { method: 'POST', body: details });
 export const fetchCurrentUser = () => request('/auth/me');
 
 // ---------- Jobs (real) ----------
 export const fetchJobs = () => request('/jobs');
 export const createJob = (job) => request('/jobs', { method: 'POST', body: job });
-export const setJobStatus = (id, status) => request(`/jobs/${id}/status`, { method: 'PATCH', body: { status } });
+export const setJobStatus = (id, status) =>
+  request(`/jobs/${id}/status`, { method: 'PATCH', body: { status } });
 
 // ---------- Applications (real) ----------
 export const applyForJob = (jobId) => request('/applications', { method: 'POST', body: { jobId } });
 export const fetchMyApplications = () => request('/applications/mine');
 export const fetchReceivedApplications = () => request('/applications/received');
-export const changeApplicationStatus = (id, status) => request(`/applications/${id}/status`, { method: 'PATCH', body: { status } });
+export const changeApplicationStatus = (id, status) =>
+  request(`/applications/${id}/status`, { method: 'PATCH', body: { status } });
 export const autoShortlistJob = (jobId, minMatch, minCgpa) =>
   request(`/applications/job/${jobId}/shortlist`, { method: 'POST', body: { minMatch, minCgpa } });
 
@@ -65,5 +71,7 @@ export const fetchStats = () => request('/stats');
 // ---------- Profiles (real) - read here, saving is added in a later part ----------
 export const fetchStudentProfile = () => request('/profile/student');
 export const fetchCompanyProfile = () => request('/profile/company');
-export const saveStudentProfile = (profile) => request('/profile/student', { method: 'PUT', body: profile });
-export const saveCompanyProfile = (company) => request('/profile/company', { method: 'PUT', body: company });
+export const saveStudentProfile = (profile) =>
+  request('/profile/student', { method: 'PUT', body: profile });
+export const saveCompanyProfile = (company) =>
+  request('/profile/company', { method: 'PUT', body: company });

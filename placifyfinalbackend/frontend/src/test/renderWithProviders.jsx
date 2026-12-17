@@ -12,25 +12,33 @@ import { CompanyContext } from '../context/CompanyContext';
 import { ThemeContext } from '../context/ThemeContext';
 import { emptyProfile } from './fixtures';
 
-export function renderWithProviders(ui, {
-  user = null,
-  jobs = [],
-  applications = [],
-  profile = emptyProfile,
-  company = { companyName: '' },
-  route = '/',
-  jobsState = {},
-} = {}) {
+export function renderWithProviders(
+  ui,
+  {
+    user = null,
+    jobs = [],
+    applications = [],
+    profile = emptyProfile,
+    company = { companyName: '' },
+    route = '/',
+    jobsState = {}
+  } = {}
+) {
   // A brand-new store for each test, started with the jobs/applications the test gives it.
   const store = configureStore({
     reducer: { jobs: jobsReducer },
     preloadedState: {
       jobs: {
-        jobs, applications, applicationsFor: user ? user.id : null,
-        status: 'ready', error: '', applicationsStatus: 'ready', applicationsError: '',
-        ...jobsState,
-      },
-    },
+        jobs,
+        applications,
+        applicationsFor: user ? user.id : null,
+        status: 'ready',
+        error: '',
+        applicationsStatus: 'ready',
+        applicationsError: '',
+        ...jobsState
+      }
+    }
   });
   const login = () => {};
   const logout = () => {};
