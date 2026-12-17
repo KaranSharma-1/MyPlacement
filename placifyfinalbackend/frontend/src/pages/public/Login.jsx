@@ -12,9 +12,9 @@ import './Login.css';
 import Icon from '../../components/Icon';
 
 const RULES = {
-  email: v => required(v, 'Email') || isEmail(v),
-  password: v => required(v, 'Password') || minLength(v, 6, 'Password'),
-  role: v => (v ? '' : 'Please select a role')
+  email: (v) => required(v, 'Email') || isEmail(v),
+  password: (v) => required(v, 'Password') || minLength(v, 6, 'Password'),
+  role: (v) => (v ? '' : 'Please select a role')
 };
 
 function Login() {
@@ -47,16 +47,16 @@ function Login() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: '' }));
+      setErrors((prev) => ({ ...prev, [name]: '' }));
     }
   };
 
   // Validate a field when the user leaves it (blur).
   const handleBlur = (e) => {
     const { name, value } = e.target;
-    setErrors(prev => ({ ...prev, [name]: RULES[name](value) }));
+    setErrors((prev) => ({ ...prev, [name]: RULES[name](value) }));
   };
 
   const handleSubmit = async (e) => {
@@ -73,7 +73,9 @@ function Login() {
 
       // The role buttons are just a check: the account's real role comes from the database.
       if (user.role !== formData.role) {
-        setSubmitError(`This is a ${user.role} account. Please select "${user.role}" and try again.`);
+        setSubmitError(
+          `This is a ${user.role} account. Please select "${user.role}" and try again.`
+        );
         return;
       }
       login(user, token);
@@ -92,7 +94,7 @@ function Login() {
   };
 
   const togglePasswordVisibility = () => {
-    setShowPassword(prev => !prev);
+    setShowPassword((prev) => !prev);
   };
 
   return (
@@ -111,7 +113,9 @@ function Login() {
               <div className="form-group">
                 <label htmlFor="email">Email address</label>
                 <div className="input-wrapper">
-                  <span className="input-icon"><Icon name="mail" /></span>
+                  <span className="input-icon">
+                    <Icon name="mail" />
+                  </span>
                   <input
                     ref={emailInputRef}
                     type="email"
@@ -130,7 +134,9 @@ function Login() {
               <div className="form-group">
                 <label htmlFor="password">Password</label>
                 <div className="input-wrapper">
-                  <span className="input-icon"><Icon name="lock" /></span>
+                  <span className="input-icon">
+                    <Icon name="lock" />
+                  </span>
                   <input
                     type={showPassword ? 'text' : 'password'}
                     id="password"
@@ -158,17 +164,21 @@ function Login() {
                   <button
                     type="button"
                     className={`role-btn ${formData.role === 'student' ? 'active' : ''}`}
-                    onClick={() => setFormData(prev => ({ ...prev, role: 'student' }))}
+                    onClick={() => setFormData((prev) => ({ ...prev, role: 'student' }))}
                   >
-                    <span className="role-icon"><Icon name="graduation" /></span>
+                    <span className="role-icon">
+                      <Icon name="graduation" />
+                    </span>
                     <span>Student</span>
                   </button>
                   <button
                     type="button"
                     className={`role-btn ${formData.role === 'recruiter' ? 'active' : ''}`}
-                    onClick={() => setFormData(prev => ({ ...prev, role: 'recruiter' }))}
+                    onClick={() => setFormData((prev) => ({ ...prev, role: 'recruiter' }))}
                   >
-                    <span className="role-icon"><Icon name="building" /></span>
+                    <span className="role-icon">
+                      <Icon name="building" />
+                    </span>
                     <span>Recruiter</span>
                   </button>
                 </div>

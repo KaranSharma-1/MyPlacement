@@ -6,8 +6,10 @@ import { Routes, Route } from 'react-router-dom';
 
 vi.mock('../../services/api', () => ({
   loginUser: vi.fn(),
-  fetchStudentProfile: vi.fn().mockResolvedValue({ fullName: 'Aisha Khan', email: 'aisha@example.com', skills: [] }),
-  fetchCompanyProfile: vi.fn().mockResolvedValue({ companyName: 'TechCorp' }),
+  fetchStudentProfile: vi
+    .fn()
+    .mockResolvedValue({ fullName: 'Aisha Khan', email: 'aisha@example.com', skills: [] }),
+  fetchCompanyProfile: vi.fn().mockResolvedValue({ companyName: 'TechCorp' })
 }));
 
 import { loginUser } from '../../services/api';
@@ -68,9 +70,9 @@ describe('Login page', () => {
   });
 
   it('refuses to log in when the chosen role does not match the account', async () => {
-    loginUser.mockResolvedValue({ token: 'abc', user: studentUser });   // a student account...
+    loginUser.mockResolvedValue({ token: 'abc', user: studentUser }); // a student account...
     const { login } = setup();
-    await fillAndSubmit('aisha@example.com', 'Placify@123', 'Recruiter');   // ...but "Recruiter" is selected
+    await fillAndSubmit('aisha@example.com', 'Placify@123', 'Recruiter'); // ...but "Recruiter" is selected
 
     expect(await screen.findByText(/This is a student account/)).toBeInTheDocument();
     expect(login).not.toHaveBeenCalled();

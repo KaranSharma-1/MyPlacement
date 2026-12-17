@@ -5,7 +5,13 @@ import { useDispatch } from 'react-redux';
 import { postJob } from '../../store/jobsSlice';
 import { formatStipend } from '../../utils/jobs';
 import FormInput from '../../components/FormInput';
-import { required, minLength, isPositiveInteger, notInPast, validateForm } from '../../utils/validators';
+import {
+  required,
+  minLength,
+  isPositiveInteger,
+  notInPast,
+  validateForm
+} from '../../utils/validators';
 import Loader from '../../components/Loader';
 import ErrorMessage from '../../components/ErrorMessage';
 import '../../components/Feedback.css';
@@ -16,13 +22,16 @@ const JOB_TYPES = ['Full-time', 'Part-time', 'Internship'];
 
 // One rule per field: returns an error message, or '' when the value is fine.
 const RULES = {
-  title: v => required(v, 'Job title') || minLength(v, 3, 'Job title'),
-  type: v => required(v, 'Job type'),
-  location: v => required(v, 'Location'),
-  openings: v => required(v, 'Openings') || isPositiveInteger(v, 'Openings'),
-  stipend: v => (String(v).trim() === '' || (Number.isInteger(Number(v)) && Number(v) >= 0) ? '' : 'Stipend must be a whole number of rupees per month'),
-  deadline: v => required(v, 'Application deadline') || notInPast(v, 'Deadline'),
-  description: v => required(v, 'Description') || minLength(v, 10, 'Description')
+  title: (v) => required(v, 'Job title') || minLength(v, 3, 'Job title'),
+  type: (v) => required(v, 'Job type'),
+  location: (v) => required(v, 'Location'),
+  openings: (v) => required(v, 'Openings') || isPositiveInteger(v, 'Openings'),
+  stipend: (v) =>
+    String(v).trim() === '' || (Number.isInteger(Number(v)) && Number(v) >= 0)
+      ? ''
+      : 'Stipend must be a whole number of rupees per month',
+  deadline: (v) => required(v, 'Application deadline') || notInPast(v, 'Deadline'),
+  description: (v) => required(v, 'Description') || minLength(v, 10, 'Description')
 };
 
 function PostJob() {
@@ -48,15 +57,15 @@ function PostJob() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
     // Once a field shows an error, re-check it while typing so the message disappears as soon as it's fixed.
-    if (errors[name]) setErrors(prev => ({ ...prev, [name]: RULES[name](value) }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: RULES[name](value) }));
   };
 
   // Validate a field when the user leaves it (blur).
   const handleBlur = (e) => {
     const { name, value } = e.target;
-    if (RULES[name]) setErrors(prev => ({ ...prev, [name]: RULES[name](value) }));
+    if (RULES[name]) setErrors((prev) => ({ ...prev, [name]: RULES[name](value) }));
   };
 
   const handleSkillKeyDown = (e) => {
@@ -64,15 +73,17 @@ function PostJob() {
       e.preventDefault();
       const newSkill = skillInput.trim();
       if (newSkill && !formData.skills.includes(newSkill)) {
-        setFormData(prev => ({ ...prev, skills: [...prev.skills, newSkill] }));
+        setFormData((prev) => ({ ...prev, skills: [...prev.skills, newSkill] }));
       }
       setSkillInput('');
     }
   };
 
-  const removeSkill = (skillToRemove) => setFormData(prev => ({
-    ...prev, skills: prev.skills.filter(skill => skill !== skillToRemove)
-  }));
+  const removeSkill = (skillToRemove) =>
+    setFormData((prev) => ({
+      ...prev,
+      skills: prev.skills.filter((skill) => skill !== skillToRemove)
+    }));
 
   // `e` is optional so the Retry button can call this without a form event.
   const handleSubmit = async (e) => {
@@ -110,7 +121,7 @@ function PostJob() {
       setErrors({});
       setSuccessMessage('Job posted successfully!');
     } catch (error) {
-      setSubmitError(error.message);   // form data is kept so nothing the recruiter typed is lost
+      setSubmitError(error.message); // form data is kept so nothing the recruiter typed is lost
     } finally {
       setIsSubmitting(false);
     }
@@ -126,7 +137,10 @@ function PostJob() {
       {/* Jobs are listed under the company name, so posting needs one (see utils/recruiter.js) */}
       {!company.companyName.trim() && (
         <div className="error-message" role="alert">
-          <span><Icon name="warning" /> Add your company name in <Link to="/recruiter/company-profile">Company Profile</Link> before posting a job.</span>
+          <span>
+            <Icon name="warning" /> Add your company name in{' '}
+            <Link to="/recruiter/company-profile">Company Profile</Link> before posting a job.
+          </span>
         </div>
       )}
 
@@ -135,7 +149,9 @@ function PostJob() {
         <div className="soft-card preview-card">
           <span className="preview-label">Live Preview</span>
           <div className="preview-job">
-            <div className="preview-logo"><Icon name="building" /></div>
+            <div className="preview-logo">
+              <Icon name="building" />
+            </div>
             <div>
               <h3>{formData.title || 'Job Title'}</h3>
               <span className="preview-company">{company.companyName || 'Your Company'}</span>
@@ -143,21 +159,33 @@ function PostJob() {
           </div>
 
           <div className="preview-tags">
-            {formData.type && <span className="preview-tag preview-tag-accent">{formData.type}</span>}
-            {formData.location && <span className="preview-tag"><Icon name="location" /> {formData.location}</span>}
+            {formData.type && (
+              <span className="preview-tag preview-tag-accent">{formData.type}</span>
+            )}
+            {formData.location && (
+              <span className="preview-tag">
+                <Icon name="location" /> {formData.location}
+              </span>
+            )}
           </div>
 
           {formData.skills.length > 0 && (
             <div className="preview-tags">
-              {formData.skills.map(skill => (
-                <span key={skill} className="preview-tag">{skill}</span>
+              {formData.skills.map((skill) => (
+                <span key={skill} className="preview-tag">
+                  {skill}
+                </span>
               ))}
             </div>
           )}
 
           <div className="preview-footer">
-            <span className="preview-stipend">{formData.stipend ? formatStipend(formData.stipend) : 'Stipend not set'}</span>
-            <span className="preview-openings">{formData.openings || '0'} opening{formData.openings === '1' ? '' : 's'}</span>
+            <span className="preview-stipend">
+              {formData.stipend ? formatStipend(formData.stipend) : 'Stipend not set'}
+            </span>
+            <span className="preview-openings">
+              {formData.openings || '0'} opening{formData.openings === '1' ? '' : 's'}
+            </span>
           </div>
         </div>
 
@@ -166,12 +194,71 @@ function PostJob() {
           <div className="soft-card">
             <h3 className="section-title">Job Details</h3>
             <div className="form-grid">
-              <FormInput label="Job Title" name="title" icon="briefcase" value={formData.title} onChange={handleChange} onBlur={handleBlur} error={errors.title} placeholder="e.g. Frontend Developer" />
-              <FormInput label="Job Type" name="type" icon="folder" value={formData.type} onChange={handleChange} onBlur={handleBlur} error={errors.type} as="select" options={JOB_TYPES} placeholder="Select type" />
-              <FormInput label="Location" name="location" icon="location" value={formData.location} onChange={handleChange} onBlur={handleBlur} error={errors.location} placeholder="e.g. Bengaluru or Remote" />
-              <FormInput label="Number of Openings" name="openings" icon="users" value={formData.openings} onChange={handleChange} onBlur={handleBlur} error={errors.openings} type="number" min="1" />
-              <FormInput label="Stipend / Salary (₹ per month)" name="stipend" icon="money" value={formData.stipend} onChange={handleChange} onBlur={handleBlur} error={errors.stipend} type="number" min="0" placeholder="e.g. 90000" />
-              <FormInput label="Application Deadline" name="deadline" icon="calendar" value={formData.deadline} onChange={handleChange} onBlur={handleBlur} error={errors.deadline} type="date" />
+              <FormInput
+                label="Job Title"
+                name="title"
+                icon="briefcase"
+                value={formData.title}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={errors.title}
+                placeholder="e.g. Frontend Developer"
+              />
+              <FormInput
+                label="Job Type"
+                name="type"
+                icon="folder"
+                value={formData.type}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={errors.type}
+                as="select"
+                options={JOB_TYPES}
+                placeholder="Select type"
+              />
+              <FormInput
+                label="Location"
+                name="location"
+                icon="location"
+                value={formData.location}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={errors.location}
+                placeholder="e.g. Bengaluru or Remote"
+              />
+              <FormInput
+                label="Number of Openings"
+                name="openings"
+                icon="users"
+                value={formData.openings}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={errors.openings}
+                type="number"
+                min="1"
+              />
+              <FormInput
+                label="Stipend / Salary (₹ per month)"
+                name="stipend"
+                icon="money"
+                value={formData.stipend}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={errors.stipend}
+                type="number"
+                min="0"
+                placeholder="e.g. 90000"
+              />
+              <FormInput
+                label="Application Deadline"
+                name="deadline"
+                icon="calendar"
+                value={formData.deadline}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={errors.deadline}
+                type="date"
+              />
             </div>
           </div>
 
@@ -180,12 +267,20 @@ function PostJob() {
             <div className="form-group">
               <label htmlFor="skills">Required Skills (Press Enter to add)</label>
               <div className="skills-container input-wrapper">
-                <span className="input-icon"><Icon name="zap" /></span>
+                <span className="input-icon">
+                  <Icon name="zap" />
+                </span>
                 <div className="skills-chip-area">
-                  {formData.skills.map(skill => (
+                  {formData.skills.map((skill) => (
                     <span key={skill} className="skill-chip">
                       {skill}
-                      <button type="button" className="chip-remove" onClick={() => removeSkill(skill)}>×</button>
+                      <button
+                        type="button"
+                        className="chip-remove"
+                        onClick={() => removeSkill(skill)}
+                      >
+                        ×
+                      </button>
                     </span>
                   ))}
                   <input
@@ -201,18 +296,34 @@ function PostJob() {
               </div>
             </div>
 
-            <FormInput label="Job Description" name="description" value={formData.description} onChange={handleChange} onBlur={handleBlur} error={errors.description} as="textarea" rows="5" placeholder="Responsibilities, requirements, and anything candidates should know..." groupStyle={{ marginTop: '18px' }} />
+            <FormInput
+              label="Job Description"
+              name="description"
+              value={formData.description}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              error={errors.description}
+              as="textarea"
+              rows="5"
+              placeholder="Responsibilities, requirements, and anything candidates should know..."
+              groupStyle={{ marginTop: '18px' }}
+            />
           </div>
 
           {successMessage && (
             <div className="success-message">
-              <Icon name="success" /> {successMessage} <Link to="/recruiter/manage-jobs">View in Manage Jobs →</Link>
+              <Icon name="success" /> {successMessage}{' '}
+              <Link to="/recruiter/manage-jobs">View in Manage Jobs →</Link>
             </div>
           )}
           {submitError && <ErrorMessage message={submitError} onRetry={handleSubmit} />}
 
           <div className="form-actions">
-            <button type="submit" className="btn btn-primary post-job-btn" disabled={isSubmitting || !company.companyName.trim()}>
+            <button
+              type="submit"
+              className="btn btn-primary post-job-btn"
+              disabled={isSubmitting || !company.companyName.trim()}
+            >
               {isSubmitting ? <Loader text="Posting..." /> : 'Post Job'}
             </button>
           </div>

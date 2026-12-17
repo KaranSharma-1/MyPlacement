@@ -7,7 +7,7 @@ import Icon from '../../components/Icon';
 
 export default function MyApplications() {
   const navigate = useNavigate();
-  const { applications, jobs } = useSelector(state => state.jobs);
+  const { applications, jobs } = useSelector((state) => state.jobs);
   const { user } = useContext(AuthContext);
   const [filter, setFilter] = useState('All');
   const [selectedAppId, setSelectedAppId] = useState(null);
@@ -16,9 +16,9 @@ export default function MyApplications() {
   // Applications only store jobId — pull title/company/logo from the matching
   // job so this page always reflects the job's current details, not a stale copy.
   const myApplications = applications
-    .filter(app => app.studentEmail === user?.email)
-    .map(app => {
-      const job = jobs.find(j => j.id === app.jobId) || {};
+    .filter((app) => app.studentEmail === user?.email)
+    .map((app) => {
+      const job = jobs.find((j) => j.id === app.jobId) || {};
       return {
         id: app.id,
         title: job.title || 'Job no longer available',
@@ -32,27 +32,25 @@ export default function MyApplications() {
   // Derived live from myApplications (itself derived live from context), not
   // a stale snapshot — if this application's status changes while the modal
   // is open, it reflects that immediately.
-  const selectedApp = myApplications.find(a => a.id === selectedAppId) || null;
+  const selectedApp = myApplications.find((a) => a.id === selectedAppId) || null;
 
-  const filteredApps = myApplications.filter(app =>
-    filter === 'All' || app.status === filter
-  );
+  const filteredApps = myApplications.filter((app) => filter === 'All' || app.status === filter);
 
   // Mapped to your global index.css color tokens
   const getStatusInfo = (status) => {
     const map = {
-      'Applied': { class: 'status-pending', icon: 'hourglass', label: 'Applied' },
-      'Shortlisted': { class: 'status-accent', icon: 'star', label: 'Shortlisted' },
-      'Rejected': { class: 'status-danger', icon: 'rejected', label: 'Rejected' }
+      Applied: { class: 'status-pending', icon: 'hourglass', label: 'Applied' },
+      Shortlisted: { class: 'status-accent', icon: 'star', label: 'Shortlisted' },
+      Rejected: { class: 'status-danger', icon: 'rejected', label: 'Rejected' }
     };
     return map[status] || { class: 'status-pending', icon: 'pin', label: status };
   };
 
   const stats = {
     total: myApplications.length,
-    applied: myApplications.filter(a => a.status === 'Applied').length,
-    shortlisted: myApplications.filter(a => a.status === 'Shortlisted').length,
-    rejected: myApplications.filter(a => a.status === 'Rejected').length
+    applied: myApplications.filter((a) => a.status === 'Applied').length,
+    shortlisted: myApplications.filter((a) => a.status === 'Shortlisted').length,
+    rejected: myApplications.filter((a) => a.status === 'Rejected').length
   };
 
   return (
@@ -84,13 +82,19 @@ export default function MyApplications() {
 
       <div className="filters">
         <div className="filter-buttons">
-          {['All', 'Applied', 'Shortlisted', 'Rejected'].map(status => (
+          {['All', 'Applied', 'Shortlisted', 'Rejected'].map((status) => (
             <button
               key={status}
               className={`filter-btn ${filter === status ? 'active' : ''}`}
               onClick={() => setFilter(status)}
             >
-              {status === 'All' ? 'All' : <><Icon name={getStatusInfo(status).icon} /> {status}</>}
+              {status === 'All' ? (
+                'All'
+              ) : (
+                <>
+                  <Icon name={getStatusInfo(status).icon} /> {status}
+                </>
+              )}
             </button>
           ))}
         </div>
@@ -101,12 +105,14 @@ export default function MyApplications() {
 
       <div className="applications-grid">
         {filteredApps.length > 0 ? (
-          filteredApps.map(app => {
+          filteredApps.map((app) => {
             const status = getStatusInfo(app.status);
             return (
               <div key={app.id} className="application-card card">
                 <div className="app-header">
-                  <div className="app-logo"><Icon name={app.logo} /></div>
+                  <div className="app-logo">
+                    <Icon name={app.logo} />
+                  </div>
                   <div className="app-title">
                     <h3>{app.title}</h3>
                     <p className="company">{app.company}</p>
@@ -119,7 +125,9 @@ export default function MyApplications() {
                 <div className="app-body">
                   <div className="app-meta">
                     <div className="meta-item">
-                      <span className="meta-icon"><Icon name="calendar" /></span>
+                      <span className="meta-icon">
+                        <Icon name="calendar" />
+                      </span>
                       <span>Applied {app.appliedDate}</span>
                     </div>
                   </div>
@@ -128,23 +136,39 @@ export default function MyApplications() {
                       <div
                         className={`progress-fill ${status.class}`}
                         style={{
-                          width: app.status === 'Shortlisted' ? '100%' :
-                                 app.status === 'Applied' ? '50%' : '0%'
+                          width:
+                            app.status === 'Shortlisted'
+                              ? '100%'
+                              : app.status === 'Applied'
+                                ? '50%'
+                                : '0%'
                         }}
                       ></div>
                     </div>
                     <span className="progress-label">
-                      {app.status === 'Shortlisted' ? 'Shortlisted' :
-                       app.status === 'Applied' ? 'Applied' : 'Rejected'}
+                      {app.status === 'Shortlisted'
+                        ? 'Shortlisted'
+                        : app.status === 'Applied'
+                          ? 'Applied'
+                          : 'Rejected'}
                     </span>
                   </div>
                 </div>
 
                 <div className="app-footer">
-                  <button className="btn btn-secondary" onClick={() => { setSelectedAppId(app.id); setShowContactNote(false); }}>
+                  <button
+                    className="btn btn-secondary"
+                    onClick={() => {
+                      setSelectedAppId(app.id);
+                      setShowContactNote(false);
+                    }}
+                  >
                     View Details
                   </button>
-                  <button className="btn btn-primary" onClick={() => navigate('/student/browse-jobs')}>
+                  <button
+                    className="btn btn-primary"
+                    onClick={() => navigate('/student/browse-jobs')}
+                  >
                     View Job →
                   </button>
                 </div>
@@ -153,12 +177,17 @@ export default function MyApplications() {
           })
         ) : (
           <div className="empty-state card">
-            <div className="empty-icon"><Icon name="inbox" /></div>
+            <div className="empty-icon">
+              <Icon name="inbox" />
+            </div>
             {myApplications.length === 0 ? (
               <>
                 <h3>You haven&apos;t applied to any jobs yet</h3>
                 <p>Browse open jobs and apply — your applications will show up here.</p>
-                <button className="btn btn-primary" onClick={() => navigate('/student/browse-jobs')}>
+                <button
+                  className="btn btn-primary"
+                  onClick={() => navigate('/student/browse-jobs')}
+                >
                   Browse Jobs
                 </button>
               </>
@@ -177,9 +206,13 @@ export default function MyApplications() {
 
       {selectedApp && (
         <div className="modal-overlay" onClick={() => setSelectedAppId(null)}>
-          <div className="modal-content card" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedAppId(null)}><Icon name="close" /></button>
-            <div className="modal-logo"><Icon name={selectedApp.logo} /></div>
+          <div className="modal-content card" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelectedAppId(null)}>
+              <Icon name="close" />
+            </button>
+            <div className="modal-logo">
+              <Icon name={selectedApp.logo} />
+            </div>
             <h2>{selectedApp.title}</h2>
             <p className="modal-company">{selectedApp.company}</p>
 
@@ -198,14 +231,29 @@ export default function MyApplications() {
 
             <div className="modal-notes">
               <div className="modal-label">Notes</div>
-              <p>Your application is currently being reviewed by the hiring team. We&apos;ll notify you of any updates.</p>
+              <p>
+                Your application is currently being reviewed by the hiring team. We&apos;ll notify
+                you of any updates.
+              </p>
             </div>
 
             <div className="modal-actions">
-              <button className="btn btn-secondary" onClick={() => { setSelectedAppId(null); setShowContactNote(false); }}>Close</button>
-              <button className="btn btn-primary" onClick={() => setShowContactNote(true)}>Contact HR</button>
+              <button
+                className="btn btn-secondary"
+                onClick={() => {
+                  setSelectedAppId(null);
+                  setShowContactNote(false);
+                }}
+              >
+                Close
+              </button>
+              <button className="btn btn-primary" onClick={() => setShowContactNote(true)}>
+                Contact HR
+              </button>
             </div>
-            {showContactNote && <p className="contact-note">Contacting HR directly is coming soon.</p>}
+            {showContactNote && (
+              <p className="contact-note">Contacting HR directly is coming soon.</p>
+            )}
           </div>
         </div>
       )}

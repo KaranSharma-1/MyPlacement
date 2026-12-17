@@ -13,7 +13,7 @@ import './BrowseJobs.css';
 import Icon from '../../components/Icon';
 
 export default function BrowseJobs() {
-  const { jobs, applications } = useSelector(state => state.jobs);
+  const { jobs, applications } = useSelector((state) => state.jobs);
   const dispatch = useDispatch();
   const { user } = useContext(AuthContext);
   const { profile } = useContext(StudentProfileContext);
@@ -29,11 +29,11 @@ export default function BrowseJobs() {
     const next = new URLSearchParams(searchParams);
     if (value === defaultValue) next.delete(key);
     else next.set(key, value);
-    setSearchParams(next, { replace: true });   // replace: typing doesn't add a history entry per letter
+    setSearchParams(next, { replace: true }); // replace: typing doesn't add a history entry per letter
   };
 
   const [applyingId, setApplyingId] = useState(null);
-  const [applyError, setApplyError] = useState(null);   // { job, message } so Retry knows which job to re-apply to
+  const [applyError, setApplyError] = useState(null); // { job, message } so Retry knows which job to re-apply to
   const [successMessage, setSuccessMessage] = useState('');
 
   // useMemo: these lists are only recalculated when the jobs or the search/filter change,
@@ -41,37 +41,48 @@ export default function BrowseJobs() {
   // Students should only see postings recruiters have left open.
   const activeJobs = useMemo(() => jobs.filter(isJobOpen), [jobs]);
 
-  const filteredJobs = useMemo(() => activeJobs.filter(job => {
-    const matchSearch = job.title.toLowerCase().includes(search.toLowerCase()) ||
-                         job.company.toLowerCase().includes(search.toLowerCase());
-    const matchType = filter === 'All' || job.type === filter;
-    return matchSearch && matchType;
-  }), [activeJobs, search, filter]);
+  const filteredJobs = useMemo(
+    () =>
+      activeJobs.filter((job) => {
+        const matchSearch =
+          job.title.toLowerCase().includes(search.toLowerCase()) ||
+          job.company.toLowerCase().includes(search.toLowerCase());
+        const matchType = filter === 'All' || job.type === filter;
+        return matchSearch && matchType;
+      }),
+    [activeJobs, search, filter]
+  );
 
-  const stats = useMemo(() => ({
-    total: activeJobs.length,
-    fullTime: activeJobs.filter(j => j.type === 'Full-time').length,
-    partTime: activeJobs.filter(j => j.type === 'Part-time').length,
-    internships: activeJobs.filter(j => j.type === 'Internship').length
-  }), [activeJobs]);
+  const stats = useMemo(
+    () => ({
+      total: activeJobs.length,
+      fullTime: activeJobs.filter((j) => j.type === 'Full-time').length,
+      partTime: activeJobs.filter((j) => j.type === 'Part-time').length,
+      internships: activeJobs.filter((j) => j.type === 'Internship').length
+    }),
+    [activeJobs]
+  );
 
   // Sends the application to the server (it shows up in MyApplications and for the recruiter).
   // useCallback keeps the SAME function between renders, so the memoized JobCards don't see a
   // "new" onApply prop every time and re-render for nothing.
-  const handleApply = useCallback(async (job) => {
-    setApplyingId(job.id);
-    setApplyError(null);
-    setSuccessMessage('');
-    try {
-      // .unwrap() makes a refused application throw, so the catch below shows the server's message
-      await dispatch(applyToJob({ jobId: job.id, user })).unwrap();
-      setSuccessMessage(`Application submitted for ${job.title} at ${job.company}.`);
-    } catch (error) {
-      setApplyError({ job, message: error.message });
-    } finally {
-      setApplyingId(null);   // runs on success AND failure, so the button never stays stuck
-    }
-  }, [dispatch, user]);
+  const handleApply = useCallback(
+    async (job) => {
+      setApplyingId(job.id);
+      setApplyError(null);
+      setSuccessMessage('');
+      try {
+        // .unwrap() makes a refused application throw, so the catch below shows the server's message
+        await dispatch(applyToJob({ jobId: job.id, user })).unwrap();
+        setSuccessMessage(`Application submitted for ${job.title} at ${job.company}.`);
+      } catch (error) {
+        setApplyError({ job, message: error.message });
+      } finally {
+        setApplyingId(null); // runs on success AND failure, so the button never stays stuck
+      }
+    },
+    [dispatch, user]
+  );
 
   return (
     <div className="browse-jobs">
@@ -88,14 +99,20 @@ export default function BrowseJobs() {
         </div>
       </div>
 
-      {successMessage && <div className="success-message"><Icon name="success" /> {successMessage}</div>}
+      {successMessage && (
+        <div className="success-message">
+          <Icon name="success" /> {successMessage}
+        </div>
+      )}
       {applyError && (
         <ErrorMessage message={applyError.message} onRetry={() => handleApply(applyError.job)} />
       )}
 
       <div className="filters">
         <div className="search-wrapper">
-          <span className="search-icon"><Icon name="search" /></span>
+          <span className="search-icon">
+            <Icon name="search" />
+          </span>
           <input
             type="text"
             placeholder="Search jobs or companies..."
@@ -103,7 +120,9 @@ export default function BrowseJobs() {
             onChange={(e) => updateParam('q', e.target.value)}
           />
           {search && (
-            <button className="clear-btn" onClick={() => updateParam('q', '')}><Icon name="close" /></button>
+            <button className="clear-btn" onClick={() => updateParam('q', '')}>
+              <Icon name="close" />
+            </button>
           )}
         </div>
         <select value={filter} onChange={(e) => updateParam('type', e.target.value, 'All')}>
@@ -120,7 +139,7 @@ export default function BrowseJobs() {
 
       <div className="jobs-grid">
         {filteredJobs.length > 0 ? (
-          filteredJobs.map(job => (
+          filteredJobs.map((job) => (
             <JobCard
               key={job.id}
               job={job}
@@ -132,7 +151,9 @@ export default function BrowseJobs() {
           ))
         ) : (
           <div className="browse-empty card">
-            <span className="empty-icon"><Icon name="search" /></span>
+            <span className="empty-icon">
+              <Icon name="search" />
+            </span>
             <h3>No jobs found</h3>
             <p>Try adjusting your search or filter</p>
             <button className="btn btn-secondary" onClick={() => setSearchParams({})}>
@@ -141,7 +162,6 @@ export default function BrowseJobs() {
           </div>
         )}
       </div>
-
     </div>
   );
 }

@@ -5,17 +5,24 @@ import RecruiterDashboard from './RecruiterDashboard';
 import { renderWithProviders } from '../../test/renderWithProviders';
 import { recruiterUser, jobs, applications } from '../../test/fixtures';
 
-const statValue = (label) => screen.getByText(label, { selector: '.stat-label' }).nextElementSibling.textContent;
+const statValue = (label) =>
+  screen.getByText(label, { selector: '.stat-label' }).nextElementSibling.textContent;
 
 describe('RecruiterDashboard', () => {
   const setup = (options = {}) =>
     renderWithProviders(<RecruiterDashboard />, {
-      user: recruiterUser, jobs, applications, company: { companyName: 'TechCorp' }, ...options,
+      user: recruiterUser,
+      jobs,
+      applications,
+      company: { companyName: 'TechCorp' },
+      ...options
     });
 
   it('greets the recruiter', () => {
     setup();
-    expect(screen.getByRole('heading', { name: 'Welcome back, Tara Recruiter!' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Welcome back, Tara Recruiter!' })
+    ).toBeInTheDocument();
   });
 
   it("shows only this company's numbers", () => {
@@ -32,7 +39,7 @@ describe('RecruiterDashboard', () => {
     const section = screen.getByText('Active Openings Overview').closest('.section');
     expect(within(section).getByText('Frontend Developer')).toBeInTheDocument();
     expect(within(section).getByText('2 Applicants')).toBeInTheDocument();
-    expect(within(section).queryByText('UI/UX Intern')).not.toBeInTheDocument();   // DesignHub's job
+    expect(within(section).queryByText('UI/UX Intern')).not.toBeInTheDocument(); // DesignHub's job
   });
 
   it('shows a hint when the recruiter has no company name yet', () => {

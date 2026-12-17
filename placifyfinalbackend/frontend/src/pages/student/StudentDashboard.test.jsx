@@ -7,11 +7,17 @@ import { renderWithProviders } from '../../test/renderWithProviders';
 import { studentUser, jobs, applications, emptyProfile } from '../../test/fixtures';
 
 // The number shown under a label such as "Shortlisted" in the stats row.
-const statValue = (label) => screen.getByText(label, { selector: '.stat-label' }).nextElementSibling.textContent;
+const statValue = (label) =>
+  screen.getByText(label, { selector: '.stat-label' }).nextElementSibling.textContent;
 
 describe('StudentDashboard', () => {
   const setup = (options = {}) =>
-    renderWithProviders(<StudentDashboard />, { user: studentUser, jobs, applications, ...options });
+    renderWithProviders(<StudentDashboard />, {
+      user: studentUser,
+      jobs,
+      applications,
+      ...options
+    });
 
   it('greets the student by name', () => {
     setup();
@@ -44,8 +50,8 @@ describe('StudentDashboard', () => {
   it('recommends open jobs that match the skills in the profile', () => {
     setup({ profile: { ...emptyProfile, skills: ['React'] } });
     const recommended = screen.getByText('Recommended Jobs').closest('.section');
-    expect(within(recommended).getByText('Frontend Developer')).toBeInTheDocument();      // wants React
-    expect(within(recommended).queryByText('UI/UX Intern')).not.toBeInTheDocument();     // wants Figma
+    expect(within(recommended).getByText('Frontend Developer')).toBeInTheDocument(); // wants React
+    expect(within(recommended).queryByText('UI/UX Intern')).not.toBeInTheDocument(); // wants Figma
     expect(within(recommended).queryByText('Backend Engineer')).not.toBeInTheDocument(); // closed job
   });
 

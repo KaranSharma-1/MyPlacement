@@ -13,12 +13,12 @@ import Icon from '../../components/Icon';
 
 // One rule per field. The second argument is the whole form , for rules that depend on other fields.
 const RULES = {
-  name: v => required(v, 'Full name'),
+  name: (v) => required(v, 'Full name'),
   companyName: (v, data) => (data.role === 'recruiter' ? required(v, 'Company name') : ''),
-  email: v => required(v, 'Email') || isEmail(v),
-  password: v => required(v, 'Password') || minLength(v, 6, 'Password'),
+  email: (v) => required(v, 'Email') || isEmail(v),
+  password: (v) => required(v, 'Password') || minLength(v, 6, 'Password'),
   confirmPassword: (v, data) => (v === data.password ? '' : 'Passwords do not match'),
-  role: v => (v ? '' : 'Please select an account type')
+  role: (v) => (v ? '' : 'Please select an account type')
 };
 
 function Register() {
@@ -42,9 +42,9 @@ function Register() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: '' }));
+      setErrors((prev) => ({ ...prev, [name]: '' }));
     }
   };
 
@@ -52,7 +52,7 @@ function Register() {
   const handleBlur = (e) => {
     const { name, value } = e.target;
     if (!RULES[name]) return;
-    setErrors(prev => ({ ...prev, [name]: RULES[name](value, { ...formData, [name]: value }) }));
+    setErrors((prev) => ({ ...prev, [name]: RULES[name](value, { ...formData, [name]: value }) }));
   };
 
   const handleSubmit = async (e) => {
@@ -81,7 +81,7 @@ function Register() {
 
       navigate(`/${user.role}/dashboard`);
     } catch (error) {
-      setSubmitError(error.message);   // e.g. "An account with this email already exists"
+      setSubmitError(error.message); // e.g. "An account with this email already exists"
     } finally {
       setIsSubmitting(false);
     }
@@ -110,22 +110,26 @@ function Register() {
                     type="button"
                     className={`role-btn ${formData.role === 'student' ? 'active' : ''}`}
                     onClick={() => {
-                      setFormData(prev => ({ ...prev, role: 'student' }));
-                      setErrors(prev => ({ ...prev, role: '' }));
+                      setFormData((prev) => ({ ...prev, role: 'student' }));
+                      setErrors((prev) => ({ ...prev, role: '' }));
                     }}
                   >
-                    <span className="role-icon"><Icon name="graduation" /></span>
+                    <span className="role-icon">
+                      <Icon name="graduation" />
+                    </span>
                     <span>Student</span>
                   </button>
                   <button
                     type="button"
                     className={`role-btn ${formData.role === 'recruiter' ? 'active' : ''}`}
                     onClick={() => {
-                      setFormData(prev => ({ ...prev, role: 'recruiter' }));
-                      setErrors(prev => ({ ...prev, role: '' }));
+                      setFormData((prev) => ({ ...prev, role: 'recruiter' }));
+                      setErrors((prev) => ({ ...prev, role: '' }));
                     }}
                   >
-                    <span className="role-icon"><Icon name="building" /></span>
+                    <span className="role-icon">
+                      <Icon name="building" />
+                    </span>
                     <span>Recruiter</span>
                   </button>
                 </div>
@@ -136,7 +140,9 @@ function Register() {
                 <div className="form-group">
                   <label htmlFor="companyName">Company Name</label>
                   <div className="input-wrapper">
-                    <span className="input-icon"><Icon name="building" /></span>
+                    <span className="input-icon">
+                      <Icon name="building" />
+                    </span>
                     <input
                       type="text"
                       id="companyName"
@@ -155,7 +161,9 @@ function Register() {
               <div className="form-group">
                 <label htmlFor="name">Full Name</label>
                 <div className="input-wrapper">
-                  <span className="input-icon"><Icon name="user" /></span>
+                  <span className="input-icon">
+                    <Icon name="user" />
+                  </span>
                   <input
                     type="text"
                     id="name"
@@ -173,7 +181,9 @@ function Register() {
               <div className="form-group">
                 <label htmlFor="email">Email address</label>
                 <div className="input-wrapper">
-                  <span className="input-icon"><Icon name="mail" /></span>
+                  <span className="input-icon">
+                    <Icon name="mail" />
+                  </span>
                   <input
                     type="email"
                     id="email"
@@ -191,7 +201,9 @@ function Register() {
               <div className="form-group">
                 <label htmlFor="password">Password</label>
                 <div className="input-wrapper">
-                  <span className="input-icon"><Icon name="lock" /></span>
+                  <span className="input-icon">
+                    <Icon name="lock" />
+                  </span>
                   <input
                     type={showPassword ? 'text' : 'password'}
                     id="password"
@@ -217,7 +229,9 @@ function Register() {
               <div className="form-group">
                 <label htmlFor="confirmPassword">Confirm Password</label>
                 <div className="input-wrapper">
-                  <span className="input-icon"><Icon name="lock" /></span>
+                  <span className="input-icon">
+                    <Icon name="lock" />
+                  </span>
                   <input
                     type={showPassword ? 'text' : 'password'}
                     id="confirmPassword"
@@ -229,12 +243,18 @@ function Register() {
                     className={errors.confirmPassword ? 'error' : ''}
                   />
                 </div>
-                {errors.confirmPassword && <span className="error-text">{errors.confirmPassword}</span>}
+                {errors.confirmPassword && (
+                  <span className="error-text">{errors.confirmPassword}</span>
+                )}
               </div>
 
               {submitError && <InlineMessage type="error">{submitError}</InlineMessage>}
 
-              <button type="submit" className="btn btn-primary register-btn" disabled={isSubmitting}>
+              <button
+                type="submit"
+                className="btn btn-primary register-btn"
+                disabled={isSubmitting}
+              >
                 {isSubmitting ? 'Creating account...' : 'Create Account'}
               </button>
             </form>
